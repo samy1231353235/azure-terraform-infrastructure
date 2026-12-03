@@ -66,3 +66,7 @@ Review the destroy plan and verify cleanup in your subscription. Never run again
 SSH password authentication is disabled. Configure restricted source CIDRs explicitly. Never commit state, keys, local variable files or unredacted logs. Earlier commits may still retain historical metadata; this documentation update does not rewrite history. The public configuration changes have not been redeployed or independently tested.
 
 Academic lab; not a production reference architecture. Portfolio documentation edited with AI assistance.
+
+## Academic portfolio
+
+[View the complete academic portfolio index](docs/portfolio.md), including related infrastructure, monitoring and security case studies.
