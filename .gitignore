@@ -1,4 +1,14 @@
-*.tfstate
-*.tfstate.backup
+# Terraform local artifacts
 .terraform/
+*.tfstate
+*.tfstate.*
 *.tfplan
+*.tfvars
+*.tfvars.json
+!*.tfvars.example
+crash.log
+crash.*.log
+.env
+*.pem
+*.key
+# Commit .terraform.lock.hcl after init.

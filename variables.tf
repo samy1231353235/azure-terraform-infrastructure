@@ -40,15 +40,20 @@ variable "chemin_cle_publique" {
   default     = "~/.ssh/id_ed25519.pub"
 }
 
-# Plages d'adresses publiques du Collège de Maisonneuve : au collège, rien à configurer
+# Configure your own trusted SSH source CIDRs.
 variable "plages_ssh" {
-  description = "Plages d'adresses autorisees en SSH (celles du college)"
+  description = "Trusted SSH source CIDRs (configure explicitly)"
   # list(string) : une liste de textes
   type    = list(string)
-  default = ["206.167.36.0/22", "206.167.40.0/21", "206.167.118.0/23"]
+  default = []
+
+  validation {
+    condition = alltrue([for cidr in var.plages_ssh : can(cidrnetmask(cidr)) && !endswith(cidr, "/0")])
+    error_message = "Specify valid IPv4 CIDRs; unrestricted /0 is not allowed."
+  }
 }
 
-# Facultatif : votre adresse de la maison, en /32. Vide : seulement les plages du collège.
+# Optional additional trusted IPv4 source CIDR.
 variable "adresse_source_ssh" {
   description = "Adresse publique ajoutee aux plages, en notation CIDR (203.0.113.7/32). Trouvez-la avec : curl -4 -s ifconfig.me"
   type        = string
