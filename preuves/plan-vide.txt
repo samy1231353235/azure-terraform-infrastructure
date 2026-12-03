@@ -1,0 +1,21 @@
+azurerm_resource_group.labo["dev"]: Refreshing state... [id=/subscriptions/f01ef56a-6b3e-4633-84af-774fb2476005/resourceGroups/tp3-dev-rg]
+azurerm_resource_group.labo["test"]: Refreshing state... [id=/subscriptions/f01ef56a-6b3e-4633-84af-774fb2476005/resourceGroups/tp3-test-rg]
+azurerm_virtual_network.labo["test"]: Refreshing state... [id=/subscriptions/f01ef56a-6b3e-4633-84af-774fb2476005/resourceGroups/tp3-test-rg/providers/Microsoft.Network/virtualNetworks/tp3-test-vnet]
+azurerm_network_security_group.web["test"]: Refreshing state... [id=/subscriptions/f01ef56a-6b3e-4633-84af-774fb2476005/resourceGroups/tp3-test-rg/providers/Microsoft.Network/networkSecurityGroups/tp3-test-nsg]
+azurerm_virtual_network.labo["dev"]: Refreshing state... [id=/subscriptions/f01ef56a-6b3e-4633-84af-774fb2476005/resourceGroups/tp3-dev-rg/providers/Microsoft.Network/virtualNetworks/tp3-dev-vnet]
+azurerm_public_ip.web["dev"]: Refreshing state... [id=/subscriptions/f01ef56a-6b3e-4633-84af-774fb2476005/resourceGroups/tp3-dev-rg/providers/Microsoft.Network/publicIPAddresses/tp3-dev-ip]
+azurerm_public_ip.web["test"]: Refreshing state... [id=/subscriptions/f01ef56a-6b3e-4633-84af-774fb2476005/resourceGroups/tp3-test-rg/providers/Microsoft.Network/publicIPAddresses/tp3-test-ip]
+azurerm_network_security_group.web["dev"]: Refreshing state... [id=/subscriptions/f01ef56a-6b3e-4633-84af-774fb2476005/resourceGroups/tp3-dev-rg/providers/Microsoft.Network/networkSecurityGroups/tp3-dev-nsg]
+azurerm_subnet.interne["test"]: Refreshing state... [id=/subscriptions/f01ef56a-6b3e-4633-84af-774fb2476005/resourceGroups/tp3-test-rg/providers/Microsoft.Network/virtualNetworks/tp3-test-vnet/subnets/interne]
+azurerm_subnet.interne["dev"]: Refreshing state... [id=/subscriptions/f01ef56a-6b3e-4633-84af-774fb2476005/resourceGroups/tp3-dev-rg/providers/Microsoft.Network/virtualNetworks/tp3-dev-vnet/subnets/interne]
+azurerm_network_interface.web["dev"]: Refreshing state... [id=/subscriptions/f01ef56a-6b3e-4633-84af-774fb2476005/resourceGroups/tp3-dev-rg/providers/Microsoft.Network/networkInterfaces/tp3-dev-nic]
+azurerm_network_interface.web["test"]: Refreshing state... [id=/subscriptions/f01ef56a-6b3e-4633-84af-774fb2476005/resourceGroups/tp3-test-rg/providers/Microsoft.Network/networkInterfaces/tp3-test-nic]
+azurerm_subnet_network_security_group_association.interne["dev"]: Refreshing state... [id=/subscriptions/f01ef56a-6b3e-4633-84af-774fb2476005/resourceGroups/tp3-dev-rg/providers/Microsoft.Network/virtualNetworks/tp3-dev-vnet/subnets/interne]
+azurerm_subnet_network_security_group_association.interne["test"]: Refreshing state... [id=/subscriptions/f01ef56a-6b3e-4633-84af-774fb2476005/resourceGroups/tp3-test-rg/providers/Microsoft.Network/virtualNetworks/tp3-test-vnet/subnets/interne]
+azurerm_linux_virtual_machine.web["dev"]: Refreshing state... [id=/subscriptions/f01ef56a-6b3e-4633-84af-774fb2476005/resourceGroups/tp3-dev-rg/providers/Microsoft.Compute/virtualMachines/tp3-dev-vm]
+azurerm_linux_virtual_machine.web["test"]: Refreshing state... [id=/subscriptions/f01ef56a-6b3e-4633-84af-774fb2476005/resourceGroups/tp3-test-rg/providers/Microsoft.Compute/virtualMachines/tp3-test-vm]
+
+No changes. Your infrastructure matches the configuration.
+
+Terraform has compared your real infrastructure against your configuration
+and found no differences, so no changes are needed.
