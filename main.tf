@@ -23,7 +23,7 @@ provider "azurerm" {
 
 # Valeurs locales : calculées une fois, réutilisées partout avec local.<nom>
 locals {
-  # Qui peut entrer en SSH : les plages du collège, plus votre adresse si elle est renseignée
+  # Trusted SSH CIDRs configured by the operator.
   # concat réunit deux listes ; compact retire la valeur vide ; [valeur] : une liste d'un seul élément
   sources_ssh = compact(concat(var.plages_ssh, [var.adresse_source_ssh]))
 
@@ -92,9 +92,11 @@ resource "azurerm_network_security_group" "web" {
   resource_group_name = azurerm_resource_group.labo[each.key].name
   tags                = merge(local.etiquettes, { environnement = each.key })
 
-  # Une règle. Le reste du trafic entrant est refusé par les règles par défaut d'Azure.
+  # No public SSH allow rule unless trusted CIDRs are explicitly configured. Azure default rules still apply.
   # security_rule { } est un bloc imbriqué : pas de signe =, il regroupe des arguments dans la ressource.
-  security_rule {
+  dynamic "security_rule" {
+    for_each = length(local.sources_ssh) > 0 ? [1] : []
+    content {
     name = "ssh-depuis-mon-poste"
     # Ordre d'examen : le plus petit nombre passe en premier (100 à 4096)
     priority = 100
@@ -107,10 +109,11 @@ resource "azurerm_network_security_group" "web" {
     source_port_range = "*"
     # Port visé sur la machine : 22, SSH
     destination_port_range = "22"
-    # Qui peut entrer : les plages du collège et votre adresse (une liste, d'où prefixes au pluriel)
+    # Trusted sources supplied by the operator.
     source_address_prefixes = local.sources_ssh
     # Vers quelle adresse : toutes celles protégées par ce groupe
     destination_address_prefix = "*"
+    }
   }
 }
 
@@ -161,7 +164,7 @@ resource "azurerm_linux_virtual_machine" "web" {
   # La clé publique déposée sur la machine ; file() lit le fichier sur vm1
   admin_ssh_key {
     username   = var.utilisateur_admin
-    public_key = file(var.chemin_cle_publique)
+    public_key = file(pathexpand(var.chemin_cle_publique))
   }
 
   # Le disque système, créé et détruit avec la machine

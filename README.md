@@ -41,7 +41,7 @@ Prerequisites: Terraform >= 1.5, Azure CLI, authorized Azure subscription, avail
 
 ```bash
 terraform init
-terraform fmt -check
+terraform fmt -recursive
 terraform validate
 terraform plan
 # Review the plan before deploying:
@@ -63,7 +63,7 @@ Review the destroy plan and verify cleanup in your subscription. Never run again
 
 ## Security and limitations
 
-SSH password authentication is disabled. Configure restricted source CIDRs explicitly. Never commit state, keys, local variable files or unredacted logs. Earlier commits may still retain historical metadata; this documentation update does not rewrite history. The public configuration changes have not been redeployed or independently tested.
+SSH password authentication is disabled. Configure restricted source CIDRs explicitly. With no CIDRs, no custom inbound SSH allow rule is created; Azure default rules still apply. Both SSH source inputs reject /0. Never commit state, keys, local variable files or unredacted logs. Earlier commits may still retain historical metadata; this documentation update does not rewrite history. The public configuration changes have not been redeployed or independently tested.
 
 Academic lab; not a production reference architecture. Portfolio documentation edited with AI assistance.
 

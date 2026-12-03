@@ -55,14 +55,14 @@ variable "plages_ssh" {
 
 # Optional additional trusted IPv4 source CIDR.
 variable "adresse_source_ssh" {
-  description = "Adresse publique ajoutee aux plages, en notation CIDR (203.0.113.7/32). Trouvez-la avec : curl -4 -s ifconfig.me"
+  description = "Adresse publique ajoutee aux plages, en notation CIDR (203.0.113.7/32)"
   type        = string
   default     = ""
 
   validation {
     # Vide, ou une notation CIDR valide ; 0.0.0.0/0 (tout Internet) est refusé
     # cidrnetmask échoue si le texte n'est pas un CIDR valide ; can() change cet échec en faux
-    condition     = var.adresse_source_ssh == "" || (can(cidrnetmask(var.adresse_source_ssh)) && var.adresse_source_ssh != "0.0.0.0/0")
+    condition     = var.adresse_source_ssh == "" || (can(cidrnetmask(var.adresse_source_ssh)) && !endswith(var.adresse_source_ssh, "/0"))
     error_message = "Attendu une notation CIDR, par exemple 203.0.113.7/32. 0.0.0.0/0 ouvrirait le port a tout Internet."
   }
 }
